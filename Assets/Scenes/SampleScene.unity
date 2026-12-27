@@ -423,8 +423,8 @@ Transform:
   m_GameObject: {fileID: 192302905}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.483, y: 0.8, z: 0}
-  m_LocalScale: {x: 0.44262087, y: -1.2858624, z: 1}
+  m_LocalPosition: {x: 0.4763, y: 0.8, z: 0}
+  m_LocalScale: {x: 0.56399745, y: -1.2858624, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1978566097}
@@ -700,8 +700,8 @@ Transform:
   m_GameObject: {fileID: 292884514}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.483, y: 0.8, z: 0}
-  m_LocalScale: {x: 0.44262087, y: -1.2858624, z: 1}
+  m_LocalPosition: {x: 0.7269091, y: 0.85100013, z: 0}
+  m_LocalScale: {x: 1.0043561, y: -1.3896649, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 375179051}
@@ -766,6 +766,37 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &327863333
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 327863334}
+  m_Layer: 0
+  m_Name: GroundCheck
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &327863334
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 327863333}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.006, y: -0.499, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1657996347}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &375179050
 GameObject:
   m_ObjectHideFlags: 0
@@ -777,7 +808,7 @@ GameObject:
   - component: {fileID: 375179051}
   - component: {fileID: 375179052}
   m_Layer: 0
-  m_Name: LeftHand (2)
+  m_Name: Hightlight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -792,8 +823,8 @@ Transform:
   m_GameObject: {fileID: 375179050}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.13918644, y: -0.015444996, z: -1}
-  m_LocalScale: {x: 1.3323, y: 1.3323, z: 1.3323}
+  m_LocalPosition: {x: -0.0017, y: -0.015444996, z: 0}
+  m_LocalScale: {x: 1.0968673, y: 1.3323, z: 1.3323}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 292884515}
@@ -1257,7 +1288,7 @@ MonoBehaviour:
   m_Intensity: 1
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 00000000i
+  m_ApplyToSortingLayers: 00000000cb3c7d73i
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -1520,7 +1551,7 @@ GameObject:
   - component: {fileID: 906831636}
   - component: {fileID: 906831637}
   m_Layer: 0
-  m_Name: RightHand (1)
+  m_Name: LeftHand
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2052,7 +2083,7 @@ GameObject:
   - component: {fileID: 1280793005}
   - component: {fileID: 1280793006}
   m_Layer: 0
-  m_Name: RightHand (1)
+  m_Name: Shotgun
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2067,10 +2098,11 @@ Transform:
   m_GameObject: {fileID: 1280793004}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.5657, y: 1.56, z: 0}
-  m_LocalScale: {x: 1.2938, y: 8.219, z: 1}
+  m_LocalPosition: {x: 0.788, y: 1.091, z: 0.1}
+  m_LocalScale: {x: 0.9856813, y: -1.2614802, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1639885544}
   m_Father: {fileID: 906831636}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1280793006
@@ -2122,7 +2154,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2932469671943559332, guid: 9f45fdb9420677249b76dbb31fcd1bd6, type: 3}
+  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 0, g: 0, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -2133,6 +2165,37 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &1307553883
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1307553884}
+  m_Layer: 0
+  m_Name: PistolPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1307553884
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1307553883}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.44, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1484396640}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1314490507
 GameObject:
   m_ObjectHideFlags: 0
@@ -2237,7 +2300,7 @@ GameObject:
   - component: {fileID: 1484396640}
   - component: {fileID: 1484396641}
   m_Layer: 0
-  m_Name: RightHand (1)
+  m_Name: Pistol
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2255,7 +2318,8 @@ Transform:
   m_LocalPosition: {x: 0.5040423, y: 1.0542669, z: 0}
   m_LocalScale: {x: 0.5018378, y: -1.1085021, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1307553884}
   m_Father: {fileID: 477535260}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1484396641
@@ -2332,7 +2396,7 @@ GameObject:
   - component: {fileID: 1534764612}
   - component: {fileID: 1534764611}
   - component: {fileID: 1534764613}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Closed Sprite Shape
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2832,6 +2896,37 @@ PolygonCollider2D:
       - {x: 49.9, y: 4.049999}
       - {x: 49.9, y: -16.525002}
   m_UseDelaunayMesh: 1
+--- !u!1 &1639885543
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1639885544}
+  m_Layer: 0
+  m_Name: ShotgunPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1639885544
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1639885543}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -1, z: 0, w: 0}
+  m_LocalPosition: {x: 0.45, y: 0.029118897, z: 0}
+  m_LocalScale: {x: 0.50911796, y: 0.87871116, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1280793005}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1657996346
 GameObject:
   m_ObjectHideFlags: 0
@@ -2843,6 +2938,8 @@ GameObject:
   - component: {fileID: 1657996347}
   - component: {fileID: 1657996349}
   - component: {fileID: 1657996348}
+  - component: {fileID: 1657996351}
+  - component: {fileID: 1657996350}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -2871,6 +2968,7 @@ Transform:
   - {fileID: 140328174}
   - {fileID: 477535260}
   - {fileID: 906831636}
+  - {fileID: 327863334}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &1657996348
@@ -2945,7 +3043,53 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
+--- !u!114 &1657996350
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1657996346}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de6fba7870beb3d45b27dcfa34c09d04, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMove
+  moveSpeed: 1.91
+  jumpForce: 1.6
+  groundCheck: {fileID: 327863334}
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 8
+  isGrounded: 0
+--- !u!114 &1657996351
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1657996346}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f73598c53e726d42abf383d7de1b528, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerGun
+  rightHand: {fileID: 477535260}
+  leftHand: {fileID: 906831636}
+  pistolFirePoint: {fileID: 1307553884}
+  shotgunFirePoint: {fileID: 1639885544}
+  shotgunSpriteFacesLeft: 1
+  bulletPrefab: {fileID: 4107696943293103204, guid: 46fb293e41c1c374192d2d04ad6699b2, type: 3}
+  bulletSpeed: 30
+  pistolMaxAmmo: 8
+  pistolFireRate: 0.15
+  pistolUpBoost: 3
+  pistolSideKick: 1.5
+  shotgunMaxAmmo: 3
+  shotgunFireRate: 0.25
+  shotgunForce: 18
+  shotgunLockTime: 0.2
 --- !u!1 &1681665661
 GameObject:
   m_ObjectHideFlags: 0
@@ -3049,7 +3193,7 @@ GameObject:
   - component: {fileID: 1978566097}
   - component: {fileID: 1978566098}
   m_Layer: 0
-  m_Name: RightHand (2)
+  m_Name: Highlight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3064,8 +3208,8 @@ Transform:
   m_GameObject: {fileID: 1978566096}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.13507317, y: -0.015444996, z: 1}
-  m_LocalScale: {x: 1.3323, y: 1.3323, z: 1.3323}
+  m_LocalPosition: {x: 0.0102, y: -0.015444996, z: 1}
+  m_LocalScale: {x: 1.0417253, y: 1.3323, z: 1.3323}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 192302906}
