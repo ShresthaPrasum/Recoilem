@@ -85,16 +85,10 @@ public class PlayerMove : MonoBehaviour
         }
     }
 
-    public void ApplyRecoil(Vector2 force, float lockTime)
+    public void AddRecoil(Vector2 force, float lockTime)
     {
         rb.linearVelocity = force;
 
         recoilTimer = lockTime;
     }
-
-    public void AddPistolPush(Vector2 force)
-    {
-        rb.linearVelocity = new Vector2(rb.linearVelocity.x + force.x, force.y);
-    }
-
 }

@@ -423,8 +423,8 @@ Transform:
   m_GameObject: {fileID: 192302905}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.4763, y: 0.629, z: 0}
-  m_LocalScale: {x: 0.56399745, y: -0.9451089, z: 1}
+  m_LocalPosition: {x: 0.4763, y: 0.7275, z: 0}
+  m_LocalScale: {x: 0.56399745, y: -1.1421641, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1978566097}
@@ -3122,6 +3122,7 @@ GameObject:
   - component: {fileID: 1657996349}
   - component: {fileID: 1657996348}
   - component: {fileID: 1657996350}
+  - component: {fileID: 1657996351}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -3187,7 +3188,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.002696991, y: -0.1984981}
+  m_Offset: {x: 0.002696991, y: -0.2073515}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -3197,7 +3198,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.5193062, y: 0.4951436}
+  m_Size: {x: 0.5193062, y: 0.5128504}
   m_EdgeRadius: 0
 --- !u!50 &1657996349
 Rigidbody2D:
@@ -3248,6 +3249,33 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8
   isGrounded: 0
+--- !u!114 &1657996351
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1657996346}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5dfb406219d429d499a7b87b6141de51, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerGun
+  rightHand: {fileID: 978807302}
+  leftHand: {fileID: 906831636}
+  pistolFirePoint: {fileID: 1307553884}
+  shotgunFirePoint: {fileID: 1639885544}
+  shotgunSpriteFacesLeft: 1
+  bulletPrefab: {fileID: 4107696943293103204, guid: 46fb293e41c1c374192d2d04ad6699b2, type: 3}
+  bulletSpeed: 30
+  pistolMaxAmmo: 6
+  pistolFireRate: 0.15
+  pistolForce: 6
+  pistolLockTime: 0.1
+  shotgunMaxAmmo: 3
+  shotgunFireRate: 0.25
+  shotgunForce: 12
+  shotgunLockTime: 0.2
 --- !u!1 &1681665661
 GameObject:
   m_ObjectHideFlags: 0
@@ -3366,8 +3394,8 @@ Transform:
   m_GameObject: {fileID: 1978566096}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.166, y: 0.0174, z: 0}
-  m_LocalScale: {x: 0.32931462, y: 0.08776683, z: 1}
+  m_LocalPosition: {x: 0.166, y: 0.0127, z: 0}
+  m_LocalScale: {x: 0.32931462, y: 0.07829679, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 192302906}
