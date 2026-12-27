@@ -5,12 +5,20 @@ public class PlayerMove : MonoBehaviour
 {
     public float moveSpeed = 8f;
     public float jumpForce = 13f;
+
+    public float groundAccel = 60f;
+
+    public float airAccel = 18f;
+
+    public float airDrag = 4f;
     public Transform groundCheck;
     public LayerMask groundLayer;
 
     [HideInInspector] public bool isGrounded;
 
     private Rigidbody2D rb;
+
+    private float recoilTimer;
 
 
     void Awake()
@@ -22,6 +30,10 @@ public class PlayerMove : MonoBehaviour
     {
         isGrounded = Physics2D.OverlapCircle(groundCheck.position, 0.2f, groundLayer);
 
+        if(isGrounded)
+        {
+            recoilTimer = 0f;
+        }
 
         if (Keyboard.current.spaceKey.wasPressedThisFrame && isGrounded)
         {
@@ -31,9 +43,14 @@ public class PlayerMove : MonoBehaviour
 
     void FixedUpdate()
     {
-        
+        if(recoilTimer > 0f)
+        {
+            recoilTimer -= Time.fixedDeltaTime;
+            return;
+        }
 
         float move = 0f;
+        
         if (Keyboard.current.dKey.isPressed){
             move += 1f;
         }
@@ -42,6 +59,42 @@ public class PlayerMove : MonoBehaviour
             move -= 1f;
         }
         
+        float targetX = move * moveSpeed;
+
+        float currentX = rb.linearVelocity.x;
+
+        if (isGrounded)
+        {
+            float newX = Mathf.MoveTowards(currentX, targetX, groundAccel * Time.fixedDeltaTime);
+
+            rb.linearVelocity = new Vector2(newX, rb.linearVelocity.y);
+        }
+
+        else
+        {
+            if(move != 0f && Mathf.Abs(currentX)> moveSpeed && Mathf.Sign(move) == Mathf.Sign(currentX))
+            {
+                return;
+            }
+
+            float rate = (move != 0f) ? airAccel : airDrag;
+
+            float newX = Mathf.MoveTowards(currentX, targetX, rate * Time.fixedDeltaTime);
+
+            rb.linearVelocity = new Vector2(newX, rb.linearVelocity.y);
+        }
+    }
+
+    public void ApplyRecoil(Vector2 force, float lockTime)
+    {
+        rb.linearVelocity = force;
+
+        recoilTimer = lockTime;
+    }
+
+    public void AddPistolPush(Vector2 force)
+    {
+        rb.linearVelocity = new Vector2(rb.linearVelocity.x + force.x, force.y);
     }
 
 }
