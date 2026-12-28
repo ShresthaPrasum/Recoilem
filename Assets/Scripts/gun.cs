@@ -13,11 +13,30 @@ public class PlayerGun : MonoBehaviour
 
     private bool facingRight = true;
 
+    public Transform pistolMuzzle;
+
+    public GameObject projectilePrefab;
+
+    public float projectileSpeed = 30f;
+
+    public float pistolCooldown=0.15f;
+
+    public float pistolKickback = 8f;
+
+    public float pistolControlLock = 0.1f;
+
+    private PlayerMove movement;
+
+    private float nextPistolTime;
+
+    
+
     void Awake()
     {
         mainCam = Camera.main;
         baseScale = transform.localScale;
         pistolBaseRot = pistolPivot.localRotation;
+        movement = GetComponent<PlayerMove>();
     }
 
     void Update()
@@ -28,8 +47,44 @@ public class PlayerGun : MonoBehaviour
         UpdateFacing(aimWorldPos.x);
 
         AimPivot(pistolPivot, pistolBaseRot, aimWorldPos, false);
+
+        if(mouse.leftButton.wasPressedThisFrame && Time.time >= nextPistolTime)
+        {
+            ShootPistol(aimWorldPos);
+        }
     }
 
+    void ShootPistol(Vector3 target)
+    {
+        nextPistolTime = Time.time + pistolCooldown;
+
+        Vector3 origin = pistolMuzzle.position;
+
+        Vector2 shotDir = (target - origin).normalized;
+
+        SpawnProjectile(origin, shotDir);
+        movement?.AddRecoil(-shotDir*pistolKickback, pistolControlLock);
+    }
+
+    private void SpawnProjectile(Vector3 position, Vector2 direction)
+    {
+        if(projectilePrefab != null)
+        {
+            return;
+        }
+
+        GameObject shot = Instantiate(projectilePrefab, position, Quaternion.identity);
+
+        shot.transform.right = direction;
+
+        
+        if(shot.TryGetComponent(out Rigidbody2D body))
+        {
+            body.linearVelocity = direction * projectileSpeed;
+        }
+
+        Destroy(shot, 3.5f);
+    }
     private Vector3 GetAimWorldPos(Vector2 screenPos)
     {
         float depth = Mathf.Abs(mainCam.transform.position.z);
