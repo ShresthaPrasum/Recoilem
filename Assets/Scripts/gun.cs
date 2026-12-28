@@ -13,6 +13,7 @@ public class PlayerGun : MonoBehaviour
 
     private bool facingRight = true;
 
+    // pistol variables
     public Transform pistolMuzzle;
 
     public GameObject projectilePrefab;
@@ -21,7 +22,7 @@ public class PlayerGun : MonoBehaviour
 
     public float pistolCooldown=0.15f;
 
-    public float pistolKickback = 8f;
+    public float pistolRecoil = 8f;
 
     public float pistolControlLock = 0.1f;
 
@@ -29,14 +30,37 @@ public class PlayerGun : MonoBehaviour
 
     private float nextPistolTime;
 
-    
+    // shotgun variables
+    public Transform shotgunPivot;
+
+    public Transform shotgunMuzzle;
+
+    public bool flipShotgunArt = true;
+
+    public float shotgunCooldown = 0.2f;
+
+    public float shotgunRecoil = 12f;
+
+    public float shotgunControlLock = 0.15f;
+
+    public int shotgunPellets = 6;
+
+    public float shotgunSpread = 30f;
+
+    private float nextShotgunTime;
+
+    private Quaternion shotgunBaseRot;
+
+    private float shotgunPoseTimer;
 
     void Awake()
     {
         mainCam = Camera.main;
         baseScale = transform.localScale;
         pistolBaseRot = pistolPivot.localRotation;
+        shotgunBaseRot = shotgunPivot.localRotation;
         movement = GetComponent<PlayerMove>();
+
     }
 
     void Update()
@@ -46,32 +70,64 @@ public class PlayerGun : MonoBehaviour
         
         UpdateFacing(aimWorldPos.x);
 
-        AimPivot(pistolPivot, pistolBaseRot, aimWorldPos, false);
+        AimGun(pistolPivot, pistolBaseRot, aimWorldPos, false);
 
         if(mouse.leftButton.wasPressedThisFrame && Time.time >= nextPistolTime)
         {
             ShootPistol(aimWorldPos);
         }
+
+        else if(mouse.rightButton.wasPressedThisFrame && Time.time >= nextShotgunTime)
+        {
+            ShootShotgun(aimWorldPos);
+        }
+
+        if(shotgunPoseTimer > 0f)
+        {
+            shotgunPoseTimer -= Time.deltaTime;
+
+            if(shotgunPoseTimer <= 0f)
+            {
+                shotgunPivot.localRotation = shotgunBaseRot;
+            }
+        }
+        
     }
 
-    void ShootPistol(Vector3 target)
+    void ShootPistol(Vector3 target) //pistol handler
     {
         nextPistolTime = Time.time + pistolCooldown;
 
         Vector3 origin = pistolMuzzle.position;
 
-        Vector2 shotDir = (target - origin).normalized;
+        Vector2 shotDirection = (target - origin).normalized;
 
-        SpawnProjectile(origin, shotDir);
-        movement?.AddRecoil(-shotDir*pistolKickback, pistolControlLock);
+        SpawnProjectile(origin, shotDirection);
+        movement?.AddRecoil(-shotDirection*pistolRecoil, pistolControlLock);
     }
 
-    private void SpawnProjectile(Vector3 position, Vector2 direction)
+    private void ShootShotgun(Vector3 target)
     {
-        if(projectilePrefab != null)
+        nextShotgunTime = Time.time + shotgunCooldown;
+        shotgunPoseTimer = 0.35f;
+
+        AimGun(shotgunPivot, shotgunBaseRot, target, flipShotgunArt);
+
+        Vector3 origin = shotgunMuzzle.position;
+        Vector2 centerDir = (target - origin).normalized;
+
+        for (int i = 0; i < shotgunPellets; i++)
         {
-            return;
+            float angleOffset = Mathf.Lerp(-shotgunSpread , shotgunSpread , (float)i / (shotgunPellets - 1));
+            Vector2 pelletDirection = Quaternion.Euler(0f, 0f, angleOffset) * centerDir;
+            SpawnProjectile(origin, pelletDirection);
         }
+
+        movement?.AddRecoil(-centerDir * shotgunRecoil, shotgunControlLock);
+    }
+
+    private void SpawnProjectile(Vector3 position, Vector2 direction) //bullet spawn handler
+    {
 
         GameObject shot = Instantiate(projectilePrefab, position, Quaternion.identity);
 
@@ -85,7 +141,7 @@ public class PlayerGun : MonoBehaviour
 
         Destroy(shot, 3.5f);
     }
-    private Vector3 GetAimWorldPos(Vector2 screenPos)
+    private Vector3 GetAimWorldPos(Vector2 screenPos) //Mouse position to world position
     {
         float depth = Mathf.Abs(mainCam.transform.position.z);
         Vector3 world = mainCam.ScreenToWorldPoint(new Vector3(screenPos.x, screenPos.y, depth));
@@ -94,7 +150,7 @@ public class PlayerGun : MonoBehaviour
         return world;
     }
 
-    private void UpdateFacing(float targetX)
+    private void UpdateFacing(float targetX) //player facing direction according to mouse position
     {
         float deltaX = targetX - transform.position.x;
 
@@ -108,10 +164,11 @@ public class PlayerGun : MonoBehaviour
         transform.localScale = new Vector3(Mathf.Abs(baseScale.x) * dirSign, baseScale.y, baseScale.z);
     }
 
-    private void AimPivot(Transform pivot, Quaternion restRot, Vector3 target, bool flipArt)
-    {
+    private void AimGun(Transform gun, Quaternion restRot, Vector3 target, bool flipArt)
+    { // Aims the gun towards the target position.
+        
 
-        Vector2 dir = (target - pivot.position).normalized;
+        Vector2 dir = (target - gun.position).normalized;
         float localX = facingRight ? dir.x : -dir.x;
         float angle = Mathf.Atan2(dir.y, localX) * Mathf.Rad2Deg;
 
@@ -119,6 +176,6 @@ public class PlayerGun : MonoBehaviour
             angle += 180f;
         }
 
-        pivot.localRotation = Quaternion.Euler(0f, 0f, angle) * restRot;
+        gun.localRotation = Quaternion.Euler(0f, 0f, angle) * restRot;
     }
 }
