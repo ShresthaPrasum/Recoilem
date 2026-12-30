@@ -53,6 +53,17 @@ public class PlayerGun : MonoBehaviour
 
     private float shotgunPoseTimer;
 
+    //Ammo and reload
+    public int maxPistolAmmo = 8;
+
+    public int maxShotgunAmmo = 3;
+
+    private int pistolAmmoLeft;
+
+    private int shotgunAmmoLeft;
+
+
+
     void Awake()
     {
         mainCam = Camera.main;
@@ -60,7 +71,7 @@ public class PlayerGun : MonoBehaviour
         pistolBaseRot = pistolPivot.localRotation;
         shotgunBaseRot = shotgunPivot.localRotation;
         movement = GetComponent<PlayerMove>();
-
+        RefillAmmo();
     }
 
     void Update()
@@ -72,12 +83,12 @@ public class PlayerGun : MonoBehaviour
 
         AimGun(pistolPivot, pistolBaseRot, aimWorldPos, false);
 
-        if(mouse.leftButton.wasPressedThisFrame && Time.time >= nextPistolTime)
+        if(mouse.leftButton.wasPressedThisFrame && Time.time >= nextPistolTime && pistolAmmoLeft>0)
         {
             ShootPistol(aimWorldPos);
         }
 
-        else if(mouse.rightButton.wasPressedThisFrame && Time.time >= nextShotgunTime)
+        else if(mouse.rightButton.wasPressedThisFrame && Time.time >= nextShotgunTime && shotgunAmmoLeft>0)
         {
             ShootShotgun(aimWorldPos);
         }
@@ -91,12 +102,26 @@ public class PlayerGun : MonoBehaviour
                 shotgunPivot.localRotation = shotgunBaseRot;
             }
         }
+
+        if(movement.isGrounded && (pistolAmmoLeft < maxPistolAmmo || shotgunAmmoLeft < maxShotgunAmmo))
+        {
+            RefillAmmo();
+        }
+
         
+    }
+
+    private void RefillAmmo() //refills the ammo as soon as the player touches the ground again
+    {
+        pistolAmmoLeft = maxPistolAmmo;
+        shotgunAmmoLeft = maxShotgunAmmo;
     }
 
     void ShootPistol(Vector3 target) //pistol handler
     {
         nextPistolTime = Time.time + pistolCooldown;
+
+        pistolAmmoLeft--;
 
         Vector3 origin = pistolMuzzle.position;
 
@@ -106,9 +131,12 @@ public class PlayerGun : MonoBehaviour
         movement?.AddRecoil(-shotDirection*pistolRecoil, pistolControlLock);
     }
 
-    private void ShootShotgun(Vector3 target)
+    private void ShootShotgun(Vector3 target) //shotgun handler
     {
         nextShotgunTime = Time.time + shotgunCooldown;
+
+        shotgunAmmoLeft--;
+
         shotgunPoseTimer = 0.35f;
 
         AimGun(shotgunPivot, shotgunBaseRot, target, flipShotgunArt);
@@ -178,4 +206,6 @@ public class PlayerGun : MonoBehaviour
 
         gun.localRotation = Quaternion.Euler(0f, 0f, angle) * restRot;
     }
+
+
 }
