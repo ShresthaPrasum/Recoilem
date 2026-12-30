@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6968291860047680648}
   - component: {fileID: 4833540664143669701}
+  - component: {fileID: -6725278222359770657}
   m_Layer: 0
   m_Name: Bullet
   m_TagString: Untagged
@@ -27,7 +28,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
   m_LocalPosition: {x: 7.498, y: -0.09184, z: 0}
-  m_LocalScale: {x: 0.021564972, y: 0.023042023, z: 0.029541057}
+  m_LocalScale: {x: 0.040930316, y: 0.04373376, z: 0.056068927}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -92,3 +93,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &-6725278222359770657
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4107696943293103204}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: deaf90333d965e74bbdcbfe3b88b5483, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Bullet
+  speed: 15
+  hitMask:
+    serializedVersion: 2
+    m_Bits: 8
