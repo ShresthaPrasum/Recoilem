@@ -17,5 +17,7 @@ public class Bullet : MonoBehaviour
             transform.position+= transform.right * distance;
             return;
         }
+
+        Destroy(gameObject);
     } 
 }
