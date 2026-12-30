@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Unity.Cinemachine;
 
 public class PlayerGun : MonoBehaviour
 {
@@ -62,7 +63,7 @@ public class PlayerGun : MonoBehaviour
 
     private int shotgunAmmoLeft;
 
-
+    private CinemachineImpulseSource impulse;
 
     void Awake()
     {
@@ -72,6 +73,7 @@ public class PlayerGun : MonoBehaviour
         shotgunBaseRot = shotgunPivot.localRotation;
         movement = GetComponent<PlayerMove>();
         RefillAmmo();
+        impulse = GetComponent<CinemachineImpulseSource>();
     }
 
     void Update()
@@ -127,6 +129,8 @@ public class PlayerGun : MonoBehaviour
 
         Vector2 shotDirection = (target - origin).normalized;
 
+        impulse.GenerateImpulse(0.05f);
+
         SpawnProjectile(origin, shotDirection);
         movement?.AddRecoil(-shotDirection*pistolRecoil, pistolControlLock);
     }
@@ -143,6 +147,8 @@ public class PlayerGun : MonoBehaviour
 
         Vector3 origin = shotgunMuzzle.position;
         Vector2 centerDir = (target - origin).normalized;
+
+        impulse.GenerateImpulse(0.15f);
 
         for (int i = 0; i < shotgunPellets; i++)
         {
