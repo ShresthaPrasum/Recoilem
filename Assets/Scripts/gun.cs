@@ -66,7 +66,9 @@ public class PlayerGun : MonoBehaviour
 
     private int shotgunAmmoLeft;
 
+    public AudioClip reloadSound;
     private CinemachineImpulseSource impulse;
+    
 
     //Sound effects
     public AudioClip pistolSound;
@@ -115,6 +117,7 @@ public class PlayerGun : MonoBehaviour
         if(movement.isGrounded && (pistolAmmoLeft < maxPistolAmmo || shotgunAmmoLeft < maxShotgunAmmo))
         {
             RefillAmmo();
+            SoundPlayer.instance?.Play(reloadSound, 0.8f);
         }
 
         
