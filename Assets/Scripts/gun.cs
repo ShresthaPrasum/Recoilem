@@ -25,6 +25,8 @@ public class PlayerGun : MonoBehaviour
 
     public float pistolRecoil = 8f;
 
+    public float pistolRange = 3.5f;
+
     public float pistolControlLock = 0.1f;
 
     private PlayerMove movement;
@@ -48,6 +50,7 @@ public class PlayerGun : MonoBehaviour
 
     public float shotgunSpread = 30f;
 
+    public float shotgunRange= 0.3f;
     private float nextShotgunTime;
 
     private Quaternion shotgunBaseRot;
@@ -137,7 +140,7 @@ public class PlayerGun : MonoBehaviour
 
         SoundPlayer.instance?.Play(pistolSound, 0.9f);
 
-        SpawnProjectile(origin, shotDirection);
+        SpawnProjectile(origin, shotDirection, pistolRange);
         movement?.AddRecoil(-shotDirection*pistolRecoil, pistolControlLock);
     }
 
@@ -168,14 +171,14 @@ public class PlayerGun : MonoBehaviour
             float angleOffset = start + (i + 0.5f) * step + jitter;
 
             Vector2 pelletDirection = Quaternion.Euler(0f, 0f, angleOffset) * centerDir;
-            
-            SpawnProjectile(origin, pelletDirection);
+
+            SpawnProjectile(origin, pelletDirection, shotgunRange);
         }
 
         movement?.AddRecoil(-centerDir * shotgunRecoil, shotgunControlLock);
     }
 
-    private void SpawnProjectile(Vector3 position, Vector2 direction) //bullet spawn handler
+    private void SpawnProjectile(Vector3 position, Vector2 direction, float lifetime) //bullet spawn handler
     {
 
         GameObject shot = Instantiate(projectilePrefab, position, Quaternion.identity);
@@ -188,7 +191,7 @@ public class PlayerGun : MonoBehaviour
             body.linearVelocity = direction * projectileSpeed;
         }
 
-        Destroy(shot, 3.5f);
+        Destroy(shot, lifetime);
     }
     private Vector3 GetAimWorldPos(Vector2 screenPos) //Mouse position to world position
     {

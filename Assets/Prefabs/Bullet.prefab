@@ -106,7 +106,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: deaf90333d965e74bbdcbfe3b88b5483, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bullet
-  speed: 29.1
+  speed: 55
   hitMask:
     serializedVersion: 2
     m_Bits: 8
