@@ -67,6 +67,8 @@ public class PlayerGun : MonoBehaviour
     private int shotgunAmmoLeft;
 
     public AudioClip reloadSound;
+
+    public ammoUI ammoUi;
     private CinemachineImpulseSource impulse;
     
 
@@ -82,6 +84,7 @@ public class PlayerGun : MonoBehaviour
         shotgunBaseRot = shotgunPivot.localRotation;
         movement = GetComponent<PlayerMove>();
         RefillAmmo();
+        ammoUi?.UpdateAmmo(shotgunAmmoLeft, pistolAmmoLeft);
         impulse = GetComponent<CinemachineImpulseSource>();
     }
 
@@ -117,6 +120,7 @@ public class PlayerGun : MonoBehaviour
         if(movement.isGrounded && (pistolAmmoLeft < maxPistolAmmo || shotgunAmmoLeft < maxShotgunAmmo))
         {
             RefillAmmo();
+            ammoUi?.PlayRefillFeedBack(shotgunAmmoLeft, pistolAmmoLeft);
             SoundPlayer.instance?.Play(reloadSound, 0.8f);
         }
 
@@ -144,7 +148,9 @@ public class PlayerGun : MonoBehaviour
         SoundPlayer.instance?.Play(pistolSound, 0.9f);
 
         SpawnProjectile(origin, shotDirection, pistolRange);
-        movement?.AddRecoil(-shotDirection*pistolRecoil, pistolControlLock);
+       
+         movement?.AddRecoil(-shotDirection*pistolRecoil, pistolControlLock);
+        ammoUi?.UpdateAmmo(shotgunAmmoLeft, pistolAmmoLeft);
     }
 
     private void ShootShotgun(Vector3 target) //shotgun handler
@@ -179,6 +185,8 @@ public class PlayerGun : MonoBehaviour
         }
 
         movement?.AddRecoil(-centerDir * shotgunRecoil, shotgunControlLock);
+    
+        ammoUi?.UpdateAmmo(shotgunAmmoLeft, pistolAmmoLeft);
     }
 
     private void SpawnProjectile(Vector3 position, Vector2 direction, float lifetime) //bullet spawn handler

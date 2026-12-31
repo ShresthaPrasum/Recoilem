@@ -18,18 +18,21 @@ public class PlayerMove : MonoBehaviour
 
     private Rigidbody2D rb;
 
+    private Animator animator;
+
     private float recoilTimer;
 
 
     void Awake()
     {
+        animator = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
     }
 
     void Update()
     {
         isGrounded = Physics2D.OverlapCircle(groundCheck.position, 0.2f, groundLayer);
-
+        animator.SetBool("isGrounded", isGrounded);
         if(isGrounded)
         {
             recoilTimer = 0f;
@@ -66,6 +69,15 @@ public class PlayerMove : MonoBehaviour
         if (isGrounded)
         {
             float newX = Mathf.MoveTowards(currentX, targetX, groundAccel * Time.fixedDeltaTime);
+            
+            if(move ==1f || move == -1f)
+            {
+                animator.SetBool("isRunning", true);
+            }
+            else
+            {
+                animator.SetBool("isRunning", false);
+            }
 
             rb.linearVelocity = new Vector2(newX, rb.linearVelocity.y);
         }

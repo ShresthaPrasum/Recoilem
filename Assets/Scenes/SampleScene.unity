@@ -713,6 +713,7 @@ GameObject:
   - component: {fileID: 606109320}
   - component: {fileID: 606109319}
   - component: {fileID: 606109318}
+  - component: {fileID: 606109322}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -805,6 +806,24 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &606109322
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 606109317}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9792e70fb4e3d1b4b87276043744dfbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ammoUI
+  shotgunAmmoUIParent: {fileID: 1502751860}
+  pistolAmmoUIParent: {fileID: 235550024}
+  activeColor: {r: 0, g: 0, b: 0, a: 1}
+  emptyColor: {r: 0, g: 0, b: 0, a: 0}
+  disableEmptyObjects: 0
+  refillFlashDuration: 0.3
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -4863,63 +4882,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3baa8723767bbe0439f43c7b4f068fbe, type: 3}
---- !u!1001 &2050937796389391264
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 939978969642981550, guid: 134f7ed11c44bad44a4d8e868b771c05, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 6.30154
-      objectReference: {fileID: 0}
-    - target: {fileID: 939978969642981550, guid: 134f7ed11c44bad44a4d8e868b771c05, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0.77229
-      objectReference: {fileID: 0}
-    - target: {fileID: 939978969642981550, guid: 134f7ed11c44bad44a4d8e868b771c05, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 939978969642981550, guid: 134f7ed11c44bad44a4d8e868b771c05, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 939978969642981550, guid: 134f7ed11c44bad44a4d8e868b771c05, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 939978969642981550, guid: 134f7ed11c44bad44a4d8e868b771c05, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 939978969642981550, guid: 134f7ed11c44bad44a4d8e868b771c05, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 939978969642981550, guid: 134f7ed11c44bad44a4d8e868b771c05, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 939978969642981550, guid: 134f7ed11c44bad44a4d8e868b771c05, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 939978969642981550, guid: 134f7ed11c44bad44a4d8e868b771c05, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4390317898421911225, guid: 134f7ed11c44bad44a4d8e868b771c05, type: 3}
-      propertyPath: m_Name
-      value: GroundStrike
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 134f7ed11c44bad44a4d8e868b771c05, type: 3}
 --- !u!1001 &2846482874240610968
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4944,6 +4906,10 @@ PrefabInstance:
       propertyPath: ammoUI
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 4658252407410737948, guid: fd0dbef64366b424684a37ab07c7fd6a, type: 3}
+      propertyPath: ammoUi
+      value: 
+      objectReference: {fileID: 606109322}
     - target: {fileID: 4658252407410737948, guid: fd0dbef64366b424684a37ab07c7fd6a, type: 3}
       propertyPath: pistolSound
       value: 
@@ -5183,6 +5149,5 @@ SceneRoots:
   - {fileID: 929151666}
   - {fileID: 7739112668552878482}
   - {fileID: 1144850166351504116}
-  - {fileID: 2050937796389391264}
   - {fileID: 606109321}
   - {fileID: 430522040}
