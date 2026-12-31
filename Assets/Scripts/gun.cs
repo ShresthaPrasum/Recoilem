@@ -65,6 +65,10 @@ public class PlayerGun : MonoBehaviour
 
     private CinemachineImpulseSource impulse;
 
+    //Sound effects
+    public AudioClip pistolSound;
+    public AudioClip shotgunSound;
+
     void Awake()
     {
         mainCam = Camera.main;
@@ -131,6 +135,8 @@ public class PlayerGun : MonoBehaviour
 
         impulse.GenerateImpulse(0.05f);
 
+        SoundPlayer.instance?.Play(pistolSound, 0.9f);
+
         SpawnProjectile(origin, shotDirection);
         movement?.AddRecoil(-shotDirection*pistolRecoil, pistolControlLock);
     }
@@ -150,10 +156,19 @@ public class PlayerGun : MonoBehaviour
 
         impulse.GenerateImpulse(0.15f);
 
+        SoundPlayer.instance?.Play(shotgunSound, 0.85f);
+
+        float step = shotgunSpread / shotgunPellets;
+        float start = -shotgunSpread * 0.5f;
+
         for (int i = 0; i < shotgunPellets; i++)
         {
-            float angleOffset = Mathf.Lerp(-shotgunSpread , shotgunSpread , (float)i / (shotgunPellets - 1));
+            float jitter = Random.Range(-step * 0.5f, step * 0.5f);
+
+            float angleOffset = start + (i + 0.5f) * step + jitter;
+
             Vector2 pelletDirection = Quaternion.Euler(0f, 0f, angleOffset) * centerDir;
+            
             SpawnProjectile(origin, pelletDirection);
         }
 
