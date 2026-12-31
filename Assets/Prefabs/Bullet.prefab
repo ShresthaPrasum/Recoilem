@@ -110,6 +110,7 @@ MonoBehaviour:
   hitMask:
     serializedVersion: 2
     m_Bits: 8
+  hitEffectPrefab: {fileID: 4390317898421911225, guid: 134f7ed11c44bad44a4d8e868b771c05, type: 3}
 --- !u!96 &4120983379827781084
 TrailRenderer:
   serializedVersion: 4

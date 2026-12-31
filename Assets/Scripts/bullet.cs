@@ -6,6 +6,8 @@ public class Bullet : MonoBehaviour
 
     public LayerMask hitMask;
 
+    public GameObject hitEffectPrefab;
+
    void Update()
     {
         float distance = speed * Time.deltaTime;
@@ -19,5 +21,6 @@ public class Bullet : MonoBehaviour
         }
 
         Destroy(gameObject);
+        Destroy(Instantiate(hitEffectPrefab, hit.point, Quaternion.identity), 0.5f);
     } 
 }

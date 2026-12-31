@@ -17,8 +17,6 @@ public class AimLine : MonoBehaviour
     void Awake()
     {
         line = GetComponent<LineRenderer>();
-
-        line.positionCount = 2;
         line.useWorldSpace = true;
 
         mainCam = Camera.main;

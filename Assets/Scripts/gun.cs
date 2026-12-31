@@ -157,7 +157,7 @@ public class PlayerGun : MonoBehaviour
         Vector3 origin = shotgunMuzzle.position;
         Vector2 centerDir = (target - origin).normalized;
 
-        impulse.GenerateImpulse(0.15f);
+        impulse.GenerateImpulse(0.25f);
 
         SoundPlayer.instance?.Play(shotgunSound, 0.85f);
 
@@ -213,6 +213,8 @@ public class PlayerGun : MonoBehaviour
 
         facingRight = deltaX > 0f;
         float dirSign = facingRight ? 1f : -1f;
+        // pistolMuzzle.localScale = new Vector3(Mathf.Abs(baseScale.x) * dirSign,1, 1);
+        
         transform.localScale = new Vector3(Mathf.Abs(baseScale.x) * dirSign, baseScale.y, baseScale.z);
     }
 
