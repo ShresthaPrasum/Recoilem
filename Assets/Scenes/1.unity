@@ -1035,7 +1035,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door
   animator: {fileID: 488711115}
-  nextSceneName: 1
+  nextSceneName: 2
   snapToDoorCenter: 1
   timeToLoad: 1.5
 --- !u!95 &488711115
