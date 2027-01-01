@@ -166,7 +166,7 @@ public class PlayerGun : MonoBehaviour
         Vector3 origin = shotgunMuzzle.position;
         Vector2 centerDir = (target - origin).normalized;
 
-        impulse.GenerateImpulse(0.25f);
+        impulse.GenerateImpulse(0.35f);
 
         SoundPlayer.instance?.Play(shotgunSound, 0.85f);
 

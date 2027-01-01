@@ -12,7 +12,12 @@ public class Door : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {         
-            animator.SetTrigger("Open");
+            if(other.TryGetComponent(out Animator playerAnimator))
+            {
+                playerAnimator.SetBool("Idle", true);
+            }
+            
+            animator.SetBool("Open", true);
 
             if (other.TryGetComponent(out PlayerMove move))
             {
@@ -29,6 +34,16 @@ public class Door : MonoBehaviour
                 rb.linearVelocity = Vector2.zero;
                 rb.angularVelocity = 0f;
                 rb.bodyType = RigidbodyType2D.Kinematic;
+            }
+
+            if(other.TryGetComponent(out LineRenderer lineRenderer))
+            {
+                lineRenderer.enabled = false;
+            }
+
+            if(other.TryGetComponent(out AimLine aimLine))
+            {
+                aimLine.enabled = false;
             }
 
             other.transform.SetParent(transform);
