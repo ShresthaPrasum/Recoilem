@@ -1035,7 +1035,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door
   animator: {fileID: 488711115}
-  nextSceneName: 1
+  nextSceneName: 3
   snapToDoorCenter: 1
   timeToLoad: 1.5
 --- !u!95 &488711115
@@ -2495,7 +2495,7 @@ MonoBehaviour:
       spriteIndex: 0
       corner: 1
       m_CornerMode: 1
-    - position: {x: -80.2, y: 47.8, z: 0}
+    - position: {x: -80.2, y: 77.7, z: 0}
       leftTangent: {x: 0, y: 0, z: 0}
       rightTangent: {x: 0, y: 0, z: 0}
       mode: 0
@@ -2503,7 +2503,7 @@ MonoBehaviour:
       spriteIndex: 0
       corner: 1
       m_CornerMode: 1
-    - position: {x: 122, y: 47.8, z: 0}
+    - position: {x: 122, y: 77.7, z: 0}
       leftTangent: {x: 0, y: 0, z: 0}
       rightTangent: {x: 0, y: 0, z: 0}
       mode: 0
@@ -2671,7 +2671,7 @@ MonoBehaviour:
       spriteIndex: 0
       corner: 1
       m_CornerMode: 1
-    - position: {x: -13.138403, y: 45.975033, z: 0}
+    - position: {x: -13.111203, y: 45.97503, z: 0}
       leftTangent: {x: 0, y: 0, z: 0}
       rightTangent: {x: 0, y: 0, z: 0}
       mode: 0
@@ -2679,7 +2679,7 @@ MonoBehaviour:
       spriteIndex: 0
       corner: 1
       m_CornerMode: 1
-    - position: {x: -16.33887, y: 46.4, z: 0}
+    - position: {x: -16.33887, y: 45.97503, z: 0}
       leftTangent: {x: 0, y: 0, z: 0}
       rightTangent: {x: 0, y: 0, z: 0}
       mode: 0
@@ -2806,9 +2806,10 @@ MonoBehaviour:
   m_Modifiers: []
   m_ColliderSegment:
   - {x: -80.225, y: -30.125}
-  - {x: -80.22499, y: 47.825005}
-  - {x: 122.02499, y: 47.825}
-  - {x: 122.024994, y: -30.29999}
+  - {x: -80.225006, y: 77.173805}
+  - {x: -80.22499, y: 77.72499}
+  - {x: 122.02501, y: 77.72499}
+  - {x: 122.024994, y: -30.3}
   - {x: 24.748867, y: -30.3}
   - {x: 23.468824, y: -30.275002}
   - {x: 23.468824, y: 10.898647}
@@ -2828,8 +2829,7 @@ MonoBehaviour:
   - {x: 23.710842, y: 30.893557}
   - {x: 22.55444, y: 32.88641}
   - {x: 22.554438, y: 45.950027}
-  - {x: -13.139839, y: 45.95003}
-  - {x: -16.31387, y: 46.37146}
+  - {x: -16.31387, y: 45.950027}
   - {x: -16.31387, y: 23.996868}
   - {x: -14.545868, y: 23.996868}
   - {x: -14.545871, y: 22.242226}
@@ -2907,8 +2907,8 @@ SpriteShapeRenderer:
   - {fileID: 21300000, guid: 608e61deb05c54660bebf5a4dd2ee02d, type: 3}
   - {fileID: 21300000, guid: 608e61deb05c54660bebf5a4dd2ee02d, type: 3}
   m_LocalAABB:
-    m_Center: {x: 20.900002, y: 8.637505, z: 0}
-    m_Extent: {x: 101.125015, y: 39.187504, z: 0}
+    m_Center: {x: 20.900002, y: 23.587505, z: 0}
+    m_Extent: {x: 101.125015, y: 54.137505, z: 0}
   m_SpriteSortPoint: 0
 --- !u!4 &1534764610
 Transform:
@@ -3044,9 +3044,10 @@ PolygonCollider2D:
   m_Points:
     m_Paths:
     - - {x: -80.225, y: -30.125}
-      - {x: -80.22499, y: 47.825005}
-      - {x: 122.02499, y: 47.825}
-      - {x: 122.024994, y: -30.29999}
+      - {x: -80.225006, y: 77.173805}
+      - {x: -80.22499, y: 77.72499}
+      - {x: 122.02501, y: 77.72499}
+      - {x: 122.024994, y: -30.3}
       - {x: 24.748867, y: -30.3}
       - {x: 23.468824, y: -30.275002}
       - {x: 23.468824, y: 10.898647}
@@ -3066,8 +3067,7 @@ PolygonCollider2D:
       - {x: 23.710842, y: 30.893557}
       - {x: 22.55444, y: 32.88641}
       - {x: 22.554438, y: 45.950027}
-      - {x: -13.139839, y: 45.95003}
-      - {x: -16.31387, y: 46.37146}
+      - {x: -16.31387, y: 45.950027}
       - {x: -16.31387, y: 23.996868}
       - {x: -14.545868, y: 23.996868}
       - {x: -14.545871, y: 22.242226}
