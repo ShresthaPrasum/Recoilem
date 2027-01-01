@@ -1253,7 +1253,7 @@ MonoBehaviour:
   animator: {fileID: 488711115}
   nextSceneName: 1
   snapToDoorCenter: 1
-  timeToLoad: 1
+  timeToLoad: 1.5
 --- !u!95 &488711115
 Animator:
   serializedVersion: 7
