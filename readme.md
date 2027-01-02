@@ -29,6 +29,9 @@
 - ShaderLab(2D)
 - Cinemachine(Camera)
 
+## AI Declaration
+- Used AI for the gun recoil mechanics because it was new for me bruhh
+
 ## Credit
 - Made with brain by MAMA
 
