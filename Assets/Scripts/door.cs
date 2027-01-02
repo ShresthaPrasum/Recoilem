@@ -12,10 +12,6 @@ public class Door : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {         
-            if(other.TryGetComponent(out Animator playerAnimator))
-            {
-                playerAnimator.SetBool("Idle", true);
-            }
             
             animator.SetBool("Open", true);
 

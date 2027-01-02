@@ -22,6 +22,8 @@ public class PlayerMove : MonoBehaviour
 
     private float recoilTimer;
 
+    public string homeSceneName = "Home";
+
 
     void Awake()
     {
@@ -33,6 +35,12 @@ public class PlayerMove : MonoBehaviour
     {
         isGrounded = Physics2D.OverlapCircle(groundCheck.position, 0.2f, groundLayer);
         animator.SetBool("isGrounded", isGrounded);
+
+        if(Keyboard.current.escapeKey.wasPressedThisFrame)
+        {
+            UnityEngine.SceneManagement.SceneManager.LoadScene(homeSceneName);
+        }
+
         if(isGrounded)
         {
             recoilTimer = 0f;
